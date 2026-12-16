@@ -1,0 +1,9 @@
+artifacts/
+bridge.local.json
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+*.egg-info/
+dist/
+build/

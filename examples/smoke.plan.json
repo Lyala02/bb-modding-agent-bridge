@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "steps": [
+    {"case":"start", "action":"campaign.start", "args":{"Origin":"scenario.southern_quickstart","Seed":18427,"Ironman":false},"expect":{"Requested":true}},
+    {"case":"world-loaded", "wait":{"Mode":"world","Owned":true},"accept_defaults":true},
+    {"case":"intro-ready", "wait":{"EventID":"event.southern_quickstart_scenario_intro","EventVisible":true,"EventAnimating":false}},
+    {"case":"intro", "action":"event.choose", "args":{"Event":"event.southern_quickstart_scenario_intro","Index":0}},
+    {"case":"idle", "wait":{"Ready":true}},
+    {"case":"pause", "action":"world.pause", "args":{"Paused":true},"expect":{"Paused":true}},
+    {"case":"roster", "action":"world.roster"},
+    {"case":"inventory", "action":"world.inventory","save_as":"before_save"},
+    {"case":"save", "action":"campaign.save", "args":{"Suffix":"Before"}},
+    {"case":"reload", "action":"campaign.load", "args":{"Suffix":"Before"}},
+    {"case":"reloaded", "wait":{"Ready":true}, "epoch_after_previous":true},
+    {"case":"after-load", "action":"world.inventory","same_as":"before_save"}
+  ]
+}

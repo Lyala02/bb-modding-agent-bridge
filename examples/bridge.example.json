@@ -1,0 +1,6 @@
+{
+  "game": "C:/path/to/Battle Brothers",
+  "profile": "%USERPROFILE%/Documents/Battle Brothers",
+  "sq": "C:/path/to/BBBuilder/tools/sq.exe",
+  "packages": []
+}

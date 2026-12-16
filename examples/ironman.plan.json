@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "steps": [
+    {"case":"ironman-start", "action": "campaign.start", "args": {"Ironman": true, "Seed": "18427"}},
+    {"case":"world-loaded", "wait":{"Mode":"world","Owned":true},"accept_defaults":true,"timeout":120},
+    {"case":"intro-ready", "wait": {"EventID": "event.southern_quickstart_scenario_intro", "EventVisible": true, "EventAnimating": false}, "timeout": 120},
+    {"case":"intro", "action": "event.choose", "args": {"Event": "event.southern_quickstart_scenario_intro", "Index": 0}},
+    {"case":"idle", "wait": {"Ready": true}, "timeout": 60},
+    {"case":"pause", "action": "world.pause", "args": {"Paused": true}},
+    {"case":"engine-autosave", "action": "campaign.autosave", "save_as": "engine_autosave"},
+    {"case":"native-roster", "action": "world.roster", "save_as": "native_roster"},
+    {"case":"scripts-disabled", "action":"dev.eval", "args":{"Code":"return true;"}, "expect_error":"Developer scripts disabled"},
+    {"case":"frontend-scripts-disabled", "action":"dev.js", "args":{"Code":"return true;"}, "expect_error":"Developer scripts disabled"}
+  ]
+}

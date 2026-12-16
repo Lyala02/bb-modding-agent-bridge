@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+*.png -text
+*.zip -text
+
+# Native receipts and packages bind the tested bytes across all checkouts.
+/mod/** -text whitespace=blank-at-eol,space-before-tab,cr-at-eol
+/bb_agent_bridge/** -text whitespace=blank-at-eol,space-before-tab,cr-at-eol
+/tools/** -text whitespace=blank-at-eol,space-before-tab,cr-at-eol
+/native/** -text whitespace=blank-at-eol,space-before-tab,cr-at-eol
